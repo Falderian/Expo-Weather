@@ -1,3 +1,5 @@
+import { useCallback, useState } from "react";
+import { FlatList, StyleSheet, TextInput, View } from "react-native";
 import { IconButton } from "@/components/icon-button";
 import { FavoriteRow } from "@/components/location/favorite-row";
 import { SearchResultRow } from "@/components/location/search-result-row";
@@ -8,10 +10,8 @@ import { Spacing } from "@/constants/theme";
 import { useFavoriteLocations } from "@/hooks/use-favorite-locations";
 import { useSearchLocations } from "@/hooks/use-search-locations";
 import { useTheme } from "@/hooks/use-theme";
-import { Store } from "@/store";
-import type { StoredTLocation, TLocation } from "@/types";
-import { useCallback, useEffect, useState } from "react";
-import { FlatList, StyleSheet, TextInput, View } from "react-native";
+import { useStoredUserLocation } from "@/hooks/use-user-location";
+import type { TLocation } from "@/types";
 
 type SearchMode = "favorites" | "api";
 
@@ -43,6 +43,12 @@ const LocationTab = () => {
 
 	const isFavoritesMode = mode === "favorites";
 	const results = isFavoritesMode ? filteredFavorites : (data?.results ?? []);
+
+	const { data: storedUserLocation } = useStoredUserLocation();
+	const extraResults =
+		!isFavoritesMode && storedUserLocation
+			? [storedUserLocation, ...results]
+			: results;
 	const showEmpty =
 		!isFetching && !isError && query.trim().length > 0 && results.length === 0;
 
@@ -66,33 +72,6 @@ const LocationTab = () => {
 			),
 		[isFavoritesMode, favoriteLocations, addFavorite, removeFavorite],
 	);
-
-	const [userLocation, setUserLocation] = useState<TLocation | null>(null);
-
-	useEffect(() => {
-		Store.getObject<StoredTLocation>("my-location").then((r) => {
-			if (!r) return;
-			setUserLocation({
-				id: r.id,
-				latitude: r.latitude,
-				longitude: r.longitude,
-				name: r.name,
-				country: r.country,
-				admin1: "",
-				admin1_id: 0,
-				country_code: "",
-				country_id: 0,
-				elevation: 0,
-				feature_code: "",
-				population: 0,
-				timezone: "",
-			});
-		});
-	}, []);
-
-	const extraResults = userLocation?.name
-		? [userLocation, ...results]
-		: results;
 
 	return (
 		<ThemedView style={styles.container}>
@@ -141,7 +120,7 @@ const LocationTab = () => {
 
 				{!isFavoritesMode && <UserLocation />}
 
-				{results.length > 0 && (
+				{extraResults.length > 0 && (
 					<FlatList
 						data={extraResults}
 						renderItem={renderRow}
@@ -150,13 +129,16 @@ const LocationTab = () => {
 						showsVerticalScrollIndicator={false}
 					/>
 				)}
-				{!isFavoritesMode && query.trim() === "" && !isFetching && (
-					<View style={styles.status}>
-						<ThemedText themeColor="textSecondary">
-							Type a city name to search.
-						</ThemedText>
-					</View>
-				)}
+				{!isFavoritesMode &&
+					query.trim() === "" &&
+					!isFetching &&
+					extraResults.length === 0 && (
+						<View style={styles.status}>
+							<ThemedText themeColor="textSecondary">
+								Type a city name to search.
+							</ThemedText>
+						</View>
+					)}
 			</View>
 		</ThemedView>
 	);

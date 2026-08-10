@@ -8,7 +8,13 @@ import { ThemedText } from "./themed-text";
 export const UserLocation = () => {
 	const theme = useTheme();
 
-	const { requestLocation } = useUserLocation();
+	const { requestLocation, isLoading, error } = useUserLocation();
+
+	const label = isLoading
+		? "Locating…"
+		: error
+			? "Couldn't get location — tap to retry"
+			: "Use my location";
 
 	return (
 		<ForecastCard
@@ -16,7 +22,7 @@ export const UserLocation = () => {
 			style={styles.container}
 			onPress={requestLocation}
 		>
-			<ThemedText>Use my location</ThemedText>
+			<ThemedText>{label}</ThemedText>
 			<MaterialDesignIcons
 				name="crosshairs-gps"
 				size={24}

@@ -1,11 +1,29 @@
-import { Store } from "@/store";
-import type { StoredTLocation } from "@/types";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
 	getCurrentPositionAsync,
 	requestForegroundPermissionsAsync,
 	reverseGeocodeAsync,
 } from "expo-location";
+import { Store } from "@/store";
+import type { StoredTLocation, TLocation } from "@/types";
+
+const USER_LOCATION_KEY = "userLocation";
+
+const toTLocation = (stored: StoredTLocation): TLocation => ({
+	id: stored.id,
+	latitude: stored.latitude,
+	longitude: stored.longitude,
+	name: stored.name,
+	country: `${stored.country} | Your location`,
+	admin1: "",
+	admin1_id: 0,
+	country_code: "",
+	country_id: 0,
+	elevation: 0,
+	feature_code: "",
+	population: 0,
+	timezone: "",
+});
 
 export const useUserLocation = () => {
 	const queryClient = useQueryClient();
@@ -37,7 +55,7 @@ export const useUserLocation = () => {
 			return locationData;
 		},
 		onSuccess: (newData) => {
-			queryClient.setQueryData(["userLocation"], newData);
+			queryClient.setQueryData([USER_LOCATION_KEY], toTLocation(newData));
 		},
 	});
 
@@ -48,3 +66,12 @@ export const useUserLocation = () => {
 		isLoading: isPending,
 	};
 };
+
+export const useStoredUserLocation = () =>
+	useQuery({
+		queryKey: [USER_LOCATION_KEY],
+		queryFn: async (): Promise<TLocation | null> => {
+			const stored = await Store.getObject<StoredTLocation>("my-location");
+			return stored ? toTLocation(stored) : null;
+		},
+	});
