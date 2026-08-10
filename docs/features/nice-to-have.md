@@ -4,7 +4,7 @@ Polish features that enhance visual appeal and retention.
 
 ---
 
-## 10. Animated Weather Icons (Lottie)
+## 9. Animated Weather Icons (Lottie)
 
 **Effort:** Medium | **Impact:** Medium
 
@@ -21,7 +21,7 @@ Replace static weather icons with smooth Lottie animations.
 
 ---
 
-## 11. Offline Caching
+## 10. Offline Caching
 
 **Effort:** Medium | **Impact:** Medium
 
@@ -38,7 +38,7 @@ Cache weather data locally for offline viewing.
 
 ---
 
-## 12. Custom Theming
+## 11. Custom Theming
 
 **Effort:** Medium | **Impact:** Low
 
@@ -55,7 +55,7 @@ User-selectable color themes beyond system light/dark mode.
 
 ---
 
-## 13. Weather Sharing
+## 12. Weather Sharing
 
 **Effort:** Low | **Impact:** Low
 

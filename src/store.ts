@@ -1,8 +1,8 @@
-import type { TLocation } from "@/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getItemAsync, setItemAsync } from "expo-secure-store";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import type { TLocation } from "@/types";
 
 type FavoritesState = {
 	favoriteLocations: TLocation[];

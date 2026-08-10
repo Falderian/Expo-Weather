@@ -8,6 +8,7 @@ Planned features organized by priority.
 
 | Document | Description |
 |----------|-------------|
+| [Released](./released.md) | Implemented features |
 | [High Priority](./high-priority.md) | Core UX improvements |
 | [Medium Priority](./medium-priority.md) | Extended functionality |
 | [Nice-to-Have](./nice-to-have.md) | Polish & retention |
@@ -20,7 +21,7 @@ Planned features organized by priority.
 
 | # | Feature | Priority | Effort | Impact |
 |---|---------|----------|--------|--------|
-| 1 | GPS Auto-Detection | High | Low | High |
+| 1 | GPS Location (User-Initiated) | Released | Low | High |
 | 2 | Weather Alerts & Notifications | High | High | High |
 | 3 | Home Screen Widgets | High | High | High |
 | 4 | Pull-to-Refresh | High | Low | Medium |
@@ -36,4 +37,4 @@ Planned features organized by priority.
 
 ---
 
-*Last updated: August 7, 2026*
+*Last updated: August 10, 2026*

@@ -4,7 +4,7 @@ Features that extend functionality and differentiate the app.
 
 ---
 
-## 5. Multi-Day Hourly View
+## 4. Multi-Day Hourly View
 
 **Effort:** Medium | **Impact:** Medium
 
@@ -20,7 +20,7 @@ Allow users to tap a day in the weekly forecast to view its detailed hourly brea
 
 ---
 
-## 6. Weather Maps & Radar
+## 5. Weather Maps & Radar
 
 **Effort:** High | **Impact:** High
 
@@ -37,7 +37,7 @@ Interactive map overlay showing precipitation, temperature, wind, or cloud cover
 
 ---
 
-## 7. Air Quality Index (AQI)
+## 6. Air Quality Index (AQI)
 
 **Effort:** Medium | **Impact:** Medium
 
@@ -54,7 +54,7 @@ Display air quality data alongside weather information.
 
 ---
 
-## 8. Weather History
+## 7. Weather History
 
 **Effort:** Medium | **Impact:** Medium
 
@@ -71,7 +71,7 @@ View past weather data for the last 7–30 days.
 
 ---
 
-## 9. Localization / i18n
+## 8. Localization / i18n
 
 **Effort:** Medium | **Impact:** Medium
 

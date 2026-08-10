@@ -4,29 +4,7 @@ Core UX improvements that should be tackled first.
 
 ---
 
-## 1. GPS Auto-Detection
-
-**Effort:** Low | **Impact:** High
-
-Automatically detect the user's current location on app launch and fetch weather data without manual search.
-
-**Current State:**
-- `useUserLocation` hook exists in `src/hooks/use-user-location.ts`
-- Hook is **disabled** (`enabled: false`) and not imported in any screen
-- Uses `expo-location` with foreground permission already configured in `app.json`
-
-**Implementation:**
-- Enable the hook and wire it into the root layout or home screen
-- Request location permission on first launch
-- Fall back to a default city or prompt manual search if permission denied
-- Auto-set GPS location as the current active location in Zustand store
-- Consider caching last-known GPS location for faster initial load
-
-**Dependencies:** `expo-location` (already installed)
-
----
-
-## 2. Weather Alerts & Notifications
+## 1. Weather Alerts & Notifications
 
 **Effort:** High | **Impact:** High
 
@@ -43,7 +21,7 @@ Push notifications for severe weather events (storms, extreme temperatures, heav
 
 ---
 
-## 3. Home Screen Widgets
+## 2. Home Screen Widgets
 
 **Effort:** High | **Impact:** High
 
@@ -59,7 +37,7 @@ Native home screen widgets showing current weather and forecast summary.
 
 ---
 
-## 4. Pull-to-Refresh
+## 3. Pull-to-Refresh
 
 **Effort:** Low | **Impact:** Medium
 
