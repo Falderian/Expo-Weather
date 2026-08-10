@@ -1,5 +1,3 @@
-import { useCallback, useRef, useState } from "react";
-import { FlatList, StyleSheet, TextInput, View } from "react-native";
 import { IconButton } from "@/components/icon-button";
 import { FavoriteRow } from "@/components/location/favorite-row";
 import { SearchResultRow } from "@/components/location/search-result-row";
@@ -11,7 +9,9 @@ import { useFavoriteLocations } from "@/hooks/use-favorite-locations";
 import { useSearchLocations } from "@/hooks/use-search-locations";
 import { useTheme } from "@/hooks/use-theme";
 import { Store } from "@/store";
-import type { TLocation } from "@/types";
+import type { StoredTLocation, TLocation } from "@/types";
+import { useCallback, useEffect, useState } from "react";
+import { FlatList, StyleSheet, TextInput, View } from "react-native";
 
 type SearchMode = "favorites" | "api";
 
@@ -67,11 +67,32 @@ const LocationTab = () => {
 		[isFavoritesMode, favoriteLocations, addFavorite, removeFavorite],
 	);
 
-	const userLocation = useRef(null);
+	const [userLocation, setUserLocation] = useState<TLocation | null>(null);
 
-	const location = Store.getObject("my-location").then(
-		(res) => (userLocation.current = res),
-	);
+	useEffect(() => {
+		Store.getObject<StoredTLocation>("my-location").then((r) => {
+			if (!r) return;
+			setUserLocation({
+				id: r.id,
+				latitude: r.latitude,
+				longitude: r.longitude,
+				name: r.name,
+				country: r.country,
+				admin1: "",
+				admin1_id: 0,
+				country_code: "",
+				country_id: 0,
+				elevation: 0,
+				feature_code: "",
+				population: 0,
+				timezone: "",
+			});
+		});
+	}, []);
+
+	const extraResults = userLocation?.name
+		? [userLocation, ...results]
+		: results;
 
 	return (
 		<ThemedView style={styles.container}>
@@ -119,12 +140,10 @@ const LocationTab = () => {
 				)}
 
 				{!isFavoritesMode && <UserLocation />}
-				{location && (
-					<ThemedText>{JSON.stringify(userLocation.current)}</ThemedText>
-				)}
+
 				{results.length > 0 && (
 					<FlatList
-						data={results}
+						data={extraResults}
 						renderItem={renderRow}
 						keyExtractor={(item) => item.id.toString()}
 						contentContainerStyle={styles.listContent}

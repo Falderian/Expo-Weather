@@ -1,30 +1,50 @@
-import { useQuery } from "@tanstack/react-query";
+import { Store } from "@/store";
+import type { StoredTLocation } from "@/types";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
 	getCurrentPositionAsync,
 	requestForegroundPermissionsAsync,
+	reverseGeocodeAsync,
 } from "expo-location";
-import { Store } from "@/store";
 
 export const useUserLocation = () => {
-	const { data, error, isLoading, refetch } = useQuery({
-		queryKey: ["userLocation"],
-		queryFn: async () => {
+	const queryClient = useQueryClient();
+
+	const { mutate, data, error, isPending } = useMutation({
+		mutationFn: async () => {
 			const { status } = await requestForegroundPermissionsAsync();
 			if (status !== "granted") {
 				throw new Error("Permission to access location was denied");
 			}
-			const location = await getCurrentPositionAsync({});
-			await Store.save("my-location", JSON.stringify(location));
-			return location;
+
+			const location = await getCurrentPositionAsync({
+				accuracy: 6,
+			});
+
+			const reversedLocation = await reverseGeocodeAsync(location.coords);
+			const firstResult = reversedLocation[0];
+
+			const locationData: StoredTLocation = {
+				id: -1,
+				latitude: location.coords.latitude,
+				longitude: location.coords.longitude,
+				name: firstResult?.city || "No city found",
+				country: firstResult?.country || "No country found",
+			};
+
+			await Store.save("my-location", JSON.stringify(locationData));
+
+			return locationData;
 		},
-		enabled: false,
-		staleTime: 0,
+		onSuccess: (newData) => {
+			queryClient.setQueryData(["userLocation"], newData);
+		},
 	});
 
 	return {
-		requestLocation: refetch,
+		requestLocation: mutate,
 		location: data,
 		error,
-		isLoading,
+		isLoading: isPending,
 	};
 };

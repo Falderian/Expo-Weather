@@ -1,8 +1,8 @@
+import type { TLocation } from "@/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getItemAsync, setItemAsync } from "expo-secure-store";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { TLocation } from "@/types";
 
 type FavoritesState = {
 	favoriteLocations: TLocation[];
@@ -59,9 +59,9 @@ export const Store = {
 		return await getItemAsync(key);
 	},
 
-	getObject: async (key: string) => {
+	getObject: async <T>(key: string): Promise<T | null> => {
 		const value = await getItemAsync(key);
-		if (!value) return "";
-		return JSON.parse(value);
+		if (!value) return null;
+		return JSON.parse(value) as T;
 	},
 };

@@ -17,6 +17,14 @@ export interface TLocation {
 	timezone: string;
 }
 
+export interface StoredTLocation {
+	id: number;
+	name: string;
+	country: string;
+	latitude: number;
+	longitude: number;
+}
+
 export type TCurrentWeatherResponse = {
 	latitude: number;
 	longitude: number;
