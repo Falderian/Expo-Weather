@@ -16,6 +16,7 @@ const ROW_SIZE = 3;
 
 export const CurrentWeatherContent = () => {
 	const theme = useTheme();
+
 	const { currentLocation } = useCurrentLocation();
 	const { data, isLoading, isError, refetch, isFetching, dataUpdatedAt } =
 		useLocationCurrWeather(currentLocation);

@@ -19,7 +19,8 @@
 				"monochromeImage": "./assets/images/android-icon-monochrome.png"
 			},
 			"predictiveBackGestureEnabled": false,
-			"package": "com.falderian.ExpoWeather"
+			"package": "com.falderian.ExpoWeather",
+			"googleServicesFile": "./google-services.json"
 		},
 		"web": {
 			"output": "static",
@@ -48,7 +49,8 @@
 					"configureAndroidBackup": true,
 					"faceIDPermission": "Allow $(PRODUCT_NAME) to access your Face ID biometric data."
 				}
-			]
+			],
+			"expo-notifications"
 		],
 		"experiments": {
 			"typedRoutes": true,
@@ -59,11 +61,6 @@
 			"eas": {
 				"projectId": "b703edef-8ce9-4a46-a245-6dc8f19077fb"
 			}
-		}
-	},
-	"preview": {
-		"android": {
-			"buildType": "apk"
 		}
 	}
 }

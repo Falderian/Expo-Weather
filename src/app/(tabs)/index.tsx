@@ -1,6 +1,6 @@
 import { MaterialDesignIcons } from "@react-native-vector-icons/material-design-icons";
 import { useMemo } from "react";
-import { StyleSheet, View } from "react-native";
+import { Button, StyleSheet, View } from "react-native";
 import { ContentState } from "@/components/content-state";
 import { DetailItem } from "@/components/detail-item";
 import { IconButton } from "@/components/icon-button";
@@ -9,6 +9,7 @@ import { ThemedView } from "@/components/themed-view";
 import { Spacing } from "@/constants/theme";
 import { useCurrentLocation } from "@/hooks/use-current-location";
 import { useLocationCurrWeather } from "@/hooks/use-location-current-weather";
+import { useNotifications } from "@/hooks/use-notifications";
 import { useTheme } from "@/hooks/use-theme";
 import type { IconName } from "@/types";
 import { fmtTime, relativeTime, WeatherCodes, WeatherIcons } from "@/utils";
@@ -19,6 +20,7 @@ const UNKNOWN_WEATHER_ICON: IconName = "weather-cloudy-alert";
 
 const CurrentWeatherTab = () => {
 	const theme = useTheme();
+	const { sendPushNotification } = useNotifications();
 	const { currentLocation } = useCurrentLocation();
 	const { data, isLoading, isError, refetch, isFetching, dataUpdatedAt } =
 		useLocationCurrWeather(currentLocation);
@@ -162,6 +164,12 @@ const CurrentWeatherTab = () => {
 
 	return (
 		<ThemedView style={styles.container}>
+			<Button
+				title="Press to Send Notification"
+				onPress={() => {
+					sendPushNotification();
+				}}
+			/>
 			<MaterialDesignIcons name={icon} size={96} color={theme.text} />
 			<ThemedText type="title">
 				{current.temperature_2m}
