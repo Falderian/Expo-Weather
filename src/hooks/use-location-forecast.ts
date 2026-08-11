@@ -3,7 +3,10 @@ import { useMemo } from "react";
 import Api from "@/api";
 import type { HourlyItem, TForecastResponse, TLocation } from "@/types";
 
-export const useLocationForecast = (loc: TLocation | null) => {
+export const useLocationForecast = (
+	loc: TLocation | null,
+	preventAuto = false,
+) => {
 	const api = new Api();
 
 	const fetchForecastForLocation = async (
@@ -21,7 +24,7 @@ export const useLocationForecast = (loc: TLocation | null) => {
 			if (!loc) return;
 			return fetchForecastForLocation(loc);
 		},
-		enabled: !!loc,
+		enabled: !preventAuto && !!loc,
 	});
 
 	const hourlyData = useMemo(() => {

@@ -1,4 +1,3 @@
-import { useEffect, useMemo, useRef } from "react";
 import {
 	ActivityIndicator,
 	StyleSheet,
@@ -9,41 +8,23 @@ import { ForecastCard } from "@/components/forecast/ForecastCard";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { Colors } from "@/constants/theme";
-import { useAiRequest } from "@/hooks/use-ai-request";
-import { useCurrentLocation } from "@/hooks/use-current-location";
-import { useLocationWeeklyForecast } from "@/hooks/use-location-weekly-forecast";
+import type { WeatherAdvice } from "@/hooks/use-ai-request";
+import { useAiWeekForecastAnalysis } from "@/hooks/use-ai-week-forecast-analysis";
+
+const getSeverityColor = (severity: string) => {
+	switch (severity) {
+		case "high":
+			return "#FF3B30";
+		case "medium":
+			return "#FF9F0A";
+		default:
+			return "#007AFF";
+	}
+};
 
 const AiTab = () => {
-	const { currentLocation } = useCurrentLocation();
-	const { dailyData } = useLocationWeeklyForecast(currentLocation);
-	const { summarize, summary, isLoading, isError, error, reset } =
-		useAiRequest();
-
-	const summarizeRef = useRef(summarize);
-	summarizeRef.current = summarize;
-
-	const dailyDataString = useMemo(() => JSON.stringify(dailyData), [dailyData]);
-
-	useEffect(() => {
-		if (!dailyDataString || dailyDataString === "{}") return;
-		summarizeRef.current(dailyDataString);
-	}, [dailyDataString]);
-
-	const handleRetry = () => {
-		reset();
-		summarizeRef.current(dailyDataString);
-	};
-
-	const getSeverityColor = (severity: string) => {
-		switch (severity) {
-			case "high":
-				return "#FF3B30";
-			case "medium":
-				return "#FF9F0A";
-			default:
-				return "#007AFF";
-		}
-	};
+	const { isError, isLoading, error, summary, handleRetry } =
+		useAiWeekForecastAnalysis();
 
 	return (
 		<ThemedView style={styles.container}>
@@ -70,9 +51,9 @@ const AiTab = () => {
 			) : (
 				<ThemedView style={styles.insightsList}>
 					{summary && summary.length > 0 ? (
-						summary.map((item) => (
+						(summary as WeatherAdvice[]).map((item: WeatherAdvice) => (
 							<ForecastCard
-								key={item.days + item.advice}
+								key={`${item.days}-${item.advice}`}
 								style={[
 									styles.card,
 									{
